@@ -1,0 +1,33 @@
+<svg width="800" height="400" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .table { font-family: Arial, sans-serif; width: 100%; border-collapse: collapse; }
+    .th, .td { border: 1px solid #333; padding: 8px; text-align: left; }
+    .th { background-color:#f2f2f2; font-weight: bold; }
+    .optimal { background-color:#4CAF50; color: white; }
+    .feasible { background-color:#e8f5e9; }
+    .infeasible { background-color:#ffebee; }
+  </style>
+  <g transform="translate(50, 50)">
+    <table class="table">
+      <tr class="th"><td>Selected Items</td><td>Total Weight</td><td>Total Profit</td><td>Status</td></tr>
+      <tr class="td"><td>A</td><td>2 kg</td><td>₹40</td><td>Feasible</td></tr>
+      <tr class="td"><td>B</td><td>3 kg</td><td>₹50</td><td>Feasible</td></tr>
+      <tr class="td"><td>C</td><td>4 kg</td><td>₹70</td><td>Feasible</td></tr>
+      <tr class="td optimal"><td>A + B</td><td>5 kg</td><td>₹90</td><td>OPTIMAL ✓</td></tr>
+      <tr class="td infeasible"><td>A + C</td><td>6 kg</td><td>₹110</td><td>Infeasible - Pruned</td></tr>
+      <tr class="td infeasible"><td>B + C</td><td>7 kg</td><td>₹120</td><td>Infeasible - Pruned</td></tr>
+      <tr class="td infeasible"><td>A + B + C</td><td>9 kg</td><td>₹160</td><td>Infeasible - Pruned</td></tr>
+    </table>
+    
+    <!-- Additional explanation -->
+    <g transform="translate(0, 300)">
+      <text x="0" y="15" class="title">Branch and Bound Pruning Logic</text>
+      <text x="0" y="35" class="text">• Bound: Current profit + remaining items' max possible profit</text>
+      <text x="0" y="55" class="text">• If weight > capacity: Prune branch immediately</text>
+      <text x="0" y="75" class="text">• If bound ≤ best known profit: Prune branch</text>
+      <text x="0" y="95" class="text">• A + C: Weight 6 > 5kg → Pruned at Case 5</text>
+      <text x="0" y="115" class="text">• B + C: Weight 7 > 5kg → Pruned at Case 6</text>
+      <text x="0" y="135" class="text">• All three: Weight 9 > 5kg → Pruned at Case 7</text>
+    </g>
+  </g>
+</svg>
